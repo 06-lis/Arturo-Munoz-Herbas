@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="imperial-blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graduación Arturo Muñoz Herbas • Promoción 2026 "SULANS"</title>
+  <meta name="description" content="Invitación Digital a la Promoción 2026 SULANS de Arturo Muñoz Herbas — Unidad Educativa 1ro de Septiembre. Sábado 19 de diciembre de 2026, 7:30 PM." />
+  <link rel="icon" type="image/png" href="assets/img/colegio-escudo.png" />
+
+  <!-- Vista previa enriquecida para compartir por WhatsApp / Redes -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://06-lis.github.io/Arturo-Munoz-Herbas/" />
+  <meta property="og:title" content="Graduación Arturo Muñoz Herbas • Promo 2026 &ldquo;SULANS&rdquo;" />
+  <meta property="og:description" content="U.E. 1ro de Septiembre • Sábado 19 de diciembre de 2026 a hrs. 7:30 P.M. Toca para abrir la invitación con música." />
+  <meta property="og:image" content="https://06-lis.github.io/Arturo-Munoz-Herbas/assets/img/preview-whatsapp.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://06-lis.github.io/Arturo-Munoz-Herbas/assets/img/preview-whatsapp.jpg" />
+
+  <!-- Tipografías elegantes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="locked">
+
+  <!-- Destellos dorados y celestes suaves -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Canción oficial: Coldplay - Viva La Vida (Karaoke Version) -->
+  <audio id="bg-audio" loop preload="auto">
+    <source src="assets/audio/viva-la-vida.mp3" type="audio/mpeg" />
+    <source src="assets/audio/viva-la-vida.m4a" type="audio/mp4" />
+  </audio>
+
+  <!-- ====================================================================
+       PANTALLA DE APERTURA (CON ESCUDO GRANDE Y ACTIVACIÓN DE MÚSICA)
+       ==================================================================== -->
+  <div class="envelope-overlay" id="envelope-overlay" role="dialog" aria-modal="true" aria-labelledby="env-title">
+    <div class="envelope-card">
+      <div class="envelope-crest">
+        <img src="assets/img/colegio-escudo.png" alt="Escudo Unidad Educativa 1ro de Septiembre" />
+      </div>
+
+      <p class="envelope-school">Unidad Educativa &ldquo;1ro de Septiembre&rdquo;</p>
+      <div class="envelope-promo">Promoción 2026 &ldquo;SULANS&rdquo;</div>
+
+      <h1 class="envelope-name" id="env-title">Arturo Muñoz Herbas</h1>
+      <p class="envelope-hint">Tienes una invitación especial a mi Acto de Graduación.</p>
+
+      <button type="button" class="btn-open-invite" id="btn-open-sound">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        Abrir Invitación con Música
+      </button>
+
+      <div>
+        <button type="button" class="btn-open-muted" id="btn-open-silent">
+          Abrir en silencio
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       CONTROL FLOTANTE DE MÚSICA PARA INVITADOS
+       ==================================================================== -->
+  <div class="floating-bar">
+    <button type="button" class="fab-btn" id="btn-toggle-music" aria-label="Activar o pausar música" title="Viva La Vida - Música de fondo">
+      <span class="eq-bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <span id="music-status-label">Música</span>
+    </button>
+  </div>
+
+  <!-- ====================================================================
+       CONTENIDO PRINCIPAL DE LA INVITACIÓN
+       ==================================================================== -->
+  <main class="invitation-shell">
+
+    <!-- 1. ENCABEZADO IMPONENTE: ESCUDO GRANDE, COLEGIO Y PROMO "SULANS" -->
+    <section class="section hero-section">
+      <div class="school-header reveal visible">
+        <div class="crest-showcase">
+          <div class="crest-glow-ring" aria-hidden="true"></div>
+          <img src="assets/img/colegio-escudo.png" alt="Escudo Unidad Educativa 1ro de Septiembre" />
+        </div>
+        <p class="school-eyebrow">Acto Solemne de Graduación</p>
+        <h1 class="school-title">Unidad Educativa<br />&ldquo;1ro de Septiembre&rdquo;</h1>
+        <p class="school-motto">&ldquo;Valor, Fuerza y Sacrificio&rdquo;</p>
+      </div>
+
+      <!-- EMBLEMA PROTAGONISTA DE LA PROMOCIÓN SULANS -->
+      <div class="promo-hero-emblem reveal visible">
+        <div class="promo-top-tag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span>Promoción 2026</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </div>
+        <div class="promo-sulans-display">&ldquo;SULANS&rdquo;</div>
+        <span class="promo-year-pill">Bachilleres &bull; Gestión 2026</span>
+      </div>
+
+      <!-- RETRATO DE ARTURO ENMARCADO EN AZUL REAL Y ORO -->
+      <div class="portrait-stage reveal visible">
+        <div class="portrait-halo" aria-hidden="true"></div>
+        <div class="portrait-outer-frame">
+          <div class="portrait-inner-frame">
+            <img src="assets/img/arturo-web.jpg" alt="Arturo Muñoz Herbas - Promoción 2026 SULANS" />
+          </div>
+        </div>
+        <div class="year-emblem">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 14.2L5 13.38V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.62L12 17.2z"/>
+          </svg>
+          PROMO 2026
+        </div>
+      </div>
+
+      <p class="hero-script">Mi Graduación</p>
+      <h2 class="graduate-name">Arturo Muñoz Herbas</h2>
+      <p class="graduate-subtitle">Bachiller &bull; Promoción SULANS</p>
+    </section>
+
+    <div class="ornament-divider" aria-hidden="true">
+      <span class="ornament-star">&#10022;</span>
+    </div>
+
+    <!-- 2. IMAGEN DE BIRRETE Y DIPLOMA + MENSAJE EN TARJETA MARFIL DE GALA -->
+    <section class="section reveal">
+      <div class="visual-banner-card">
+        <img src="assets/img/graduacion-birrete.jpg" alt="Birrete azul real 2026, diploma y laureles dorados" />
+        <div class="visual-banner-caption">
+          <span>Una Meta Alcanzada con Honor</span>
+        </div>
+      </div>
+
+      <div class="ivory-card">
+        <div class="quote-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/>
+          </svg>
+        </div>
+        <p class="dedication-text">
+          Después de años de esfuerzo, constancia y sueños compartidos, llegó el momento de cerrar con orgullo una etapa inolvidable e iniciar un nuevo camino lleno de metas.
+          <br /><br />
+          Con inmensa alegría, tengo el honor de invitarte a compartir conmigo la noche de mi <strong>Graduación</strong>.
+        </p>
+        <p class="dedication-sign">Arturo Muñoz Herbas</p>
+      </div>
+    </section>
+
+    <!-- 3. AGRADECIMIENTOS ESPECIALES -->
+    <section class="section reveal">
+      <div class="royal-card">
+        <p class="section-eyebrow">Con el corazón agradecido</p>
+        <h3 class="section-heading" style="margin-bottom: 0.6rem;">Agradecimientos</h3>
+
+        <div class="gratitude-grid">
+          <div class="gratitude-item">
+            <div class="gratitude-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M5 8h14"/>
+              </svg>
+            </div>
+            <div class="gratitude-content">
+              <h4>A Dios</h4>
+              <p>Por iluminar cada uno de mis pasos, brindarme salud, sabiduría y la fortaleza necesaria para alcanzar esta meta.</p>
+            </div>
+          </div>
+
+          <div class="gratitude-item">
+            <div class="gratitude-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <div class="gratitude-content">
+              <h4>A mi Familia</h4>
+              <p>Por su amor incondicional, su apoyo en cada momento y su ejemplo de superación que hoy hacen realidad este triunfo.</p>
+            </div>
+          </div>
+
+          <div class="gratitude-item">
+            <div class="gratitude-badge" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div class="gratitude-content">
+              <h4>A mis Profesores y Promo SULANS</h4>
+              <p>Por las enseñanzas, valores y la amistad compartida en las aulas de nuestra querida U.E. 1ro de Septiembre.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ornament-divider" aria-hidden="true">
+      <span class="ornament-star">&#10022;</span>
+    </div>
+
+    <!-- 4. IMAGEN DE NOCHE DE GALA + CUENTA REGRESIVA -->
+    <section class="section reveal">
+      <div class="visual-banner-card">
+        <img src="assets/img/graduacion-gala.jpg" alt="Celebración nocturna de graduación con fuegos artificiales dorados" />
+        <div class="visual-banner-caption">
+          <span>La Gran Noche se Acerca</span>
+        </div>
+      </div>
+
+      <p class="section-eyebrow">Falta muy poco</p>
+      <h3 class="section-heading">Cuenta Regresiva</h3>
+
+      <div class="countdown-grid" id="countdown-grid" aria-live="polite">
+        <div class="cd-box">
+          <span class="cd-num" id="cd-days">00</span>
+          <span class="cd-label">Días</span>
+        </div>
+        <div class="cd-box">
+          <span class="cd-num" id="cd-hours">00</span>
+          <span class="cd-label">Horas</span>
+        </div>
+        <div class="cd-box">
+          <span class="cd-num" id="cd-mins">00</span>
+          <span class="cd-label">Minutos</span>
+        </div>
+        <div class="cd-box">
+          <span class="cd-num" id="cd-secs">00</span>
+          <span class="cd-label">Segundos</span>
+        </div>
+      </div>
+
+      <p class="countdown-note" id="countdown-note">
+        Sábado 19 de Diciembre de 2026 &bull; 7:30 P.M.
+      </p>
+    </section>
+
+    <!-- 5. FECHA, HORA, LUGAR Y MAPA EXACTO -->
+    <section class="section reveal">
+      <div class="royal-card">
+        <p class="section-eyebrow">Dónde y Cuándo</p>
+        <h3 class="section-heading" style="margin-bottom: 0.6rem;">Acto de Promoción</h3>
+
+        <div class="event-highlight-date">
+          <div class="date-side">Sábado</div>
+          <div class="date-center">
+            <span class="date-day-num">19</span>
+            <span class="date-year">2026</span>
+          </div>
+          <div class="date-side">Diciembre</div>
+        </div>
+
+        <div class="details-list">
+          <div class="detail-row">
+            <div class="detail-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div class="detail-meta">
+              <small>Hora de Inicio</small>
+              <strong>7:30 P.M. (19:30 hrs.)</strong>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <div class="detail-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div class="detail-meta">
+              <small>Lugar</small>
+              <strong>Unidad Educativa &ldquo;1ro de Septiembre&rdquo;</strong>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <div class="detail-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div class="detail-meta">
+              <small>Promoción</small>
+              <strong>&ldquo;SULANS&rdquo; &bull; Gestión 2026</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-strip">
+          <div class="timeline-step">
+            <span>19:30 hrs.</span>
+            <strong>Ingreso de la Promo</strong>
+          </div>
+          <div class="timeline-step">
+            <span>Acto Central</span>
+            <strong>Entrega de Diplomas</strong>
+          </div>
+          <div class="timeline-step">
+            <span>Cierre</span>
+            <strong>Brindis y Fotografías</strong>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <a
+            class="btn-secondary"
+            id="btn-maps"
+            href="https://maps.app.goo.gl/MRq4sYGy1qRgwiis9"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Ver Ubicación en Mapa
+          </a>
+
+          <button type="button" class="btn-primary" id="btn-calendar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Guardar en Calendario
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VESTIMENTA Y DETALLES -->
+    <section class="section reveal">
+      <div class="mini-cards-grid">
+        <div class="mini-card">
+          <div class="mini-card-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l3 5-3 15-3-15 3-5z"></path>
+              <path d="M6 4l6 4 6-4"></path>
+            </svg>
+          </div>
+          <h4>Vestimenta</h4>
+          <p>Traje Formal / Elegante acorde a esta noche especial.</p>
+        </div>
+
+        <div class="mini-card">
+          <div class="mini-card-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 12 20 22 4 22 4 12"></polyline>
+              <rect x="2" y="7" width="20" height="5"></rect>
+              <line x1="12" y1="22" x2="12" y2="7"></line>
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+            </svg>
+          </div>
+          <h4>Tu Presencia</h4>
+          <p>Contar con tu compañía será el mejor regalo en mi graduación.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONFIRMAR ASISTENCIA DIRECTO POR WHATSAPP (SIN BOTÓN EXTRA DE CONFETI) -->
+    <section class="section reveal">
+      <div class="whatsapp-direct-card">
+        <p class="section-eyebrow">Te esperamos</p>
+        <h3 class="section-heading">Confirmar Asistencia</h3>
+        <p class="whatsapp-desc">
+          Será un honor contar contigo en esta noche tan importante. Confirma tu asistencia o envíale tus felicitaciones a Arturo directo por WhatsApp:
+        </p>
+
+        <form class="rsvp-quick-row" id="wishes-form">
+          <input
+            type="text"
+            class="input-light"
+            id="guest-name"
+            placeholder="Tu nombre o familia (opcional)"
+          />
+          <button type="submit" class="btn-whatsapp">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            Confirmar Asistencia por WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer-section">
+      <div class="footer-crest-mini">
+        <img src="assets/img/colegio-escudo.png" alt="Escudo U.E. 1ro de Septiembre" />
+      </div>
+      <p class="footer-name">Arturo Muñoz Herbas</p>
+      <p class="footer-sub">Promoción 2026 &ldquo;SULANS&rdquo; &bull; U.E. 1ro de Septiembre</p>
+    </footer>
+
+  </main>
+
+  <div class="toast-msg" id="toast-msg" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
